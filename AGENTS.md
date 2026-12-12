@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep household and scale calculations plus INR formatting in the pure, browser-safe `src/lib/grihakavach.ts` module so the interface and tests share one validated source.
