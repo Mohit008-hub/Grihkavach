@@ -676,9 +676,9 @@ function ScaleWorkspace({
             <span className="hidden rounded-full border border-border px-2.5 py-1 text-[9px] font-bold text-muted-foreground sm:inline-flex">12 MONTHS</span>
           </div>
           <div className="space-y-3">
-            <RoadmapPhase number="01" period="M1–M3" title="Tier-2 / Tier-3 pilot" detail="500 branches · validate advisor workflow and household assumptions" tone="blue" status="PILOT CONCEPT" />
-            <RoadmapPhase number="02" period="M4–M6" title="Bancassurance expansion" detail="Top 5,000 hubs · refine distribution training and customer journey" tone="magenta" status="EXPANSION CONCEPT" />
-            <RoadmapPhase number="03" period="M7–M12" title="Pan-India agent rollout" detail="3.10L agent network · contingent on approvals and verified operating model" tone="emerald" status="SCALE CONCEPT" />
+            <RoadmapPhase number="01" period="M1–M3" title="Phase 1: 500 Tier-2/Tier-3 Branches" detail="Validate advisor workflow and household assumptions" tone="blue" status="PILOT CONCEPT" />
+            <RoadmapPhase number="02" period="M4–M6" title="Phase 2: Top 5,000 Bancassurance Hubs" detail="Refine distribution training and customer journey" tone="magenta" status="EXPANSION CONCEPT" />
+            <RoadmapPhase number="03" period="M7–M12" title="Phase 3: Pan-India 3.10L Agent Rollout" detail="Contingent on approvals and verified operating model" tone="emerald" status="SCALE CONCEPT" />
           </div>
           <div className="mt-5 flex items-start gap-2 rounded-xl border border-amber/20 bg-amber-wash p-3 text-[10px] leading-relaxed text-amber"><LockKeyhole size={13} className="mt-0.5 shrink-0" />This roadmap is a workshop illustration, not an approved SBI Life implementation plan.</div>
         </section>
@@ -689,7 +689,7 @@ function ScaleWorkspace({
 
 function DemoModal({ name, metrics, onClose }: { name: Exclude<ModalName, null>; metrics: ReturnType<typeof calculateHousehold>; onClose: () => void }) {
   const isIssuancePreview = name === "issuance";
-  const title = isIssuancePreview ? "Household Dual-Shield preview ready" : "Family protection summary";
+  const title = isIssuancePreview ? "Household Dual-Shield Issued! · Demo" : "Preview Family Protection Summary";
 
   return (
     <div
@@ -702,27 +702,31 @@ function DemoModal({ name, metrics, onClose }: { name: Exclude<ModalName, null>;
         <div className="relative overflow-hidden bg-quote px-6 pb-6 pt-7 text-quote-foreground sm:px-8">
           <button type="button" aria-label="Close dialog" onClick={onClose} className="absolute right-4 top-4 flex size-8 items-center justify-center rounded-full border border-quote-foreground/15 text-quote-muted transition hover:bg-quote-foreground/10 hover:text-quote-foreground"><X size={16} /></button>
           <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-emerald/15 text-emerald"><CircleCheck size={25} /></div>
-          <span className="rounded-full border border-emerald/25 bg-emerald/10 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.13em] text-emerald">{isIssuancePreview ? "Demo flow · no application submitted" : "Illustrative household certificate"}</span>
+          <span className="rounded-full border border-emerald/25 bg-emerald/10 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.13em] text-emerald">{isIssuancePreview ? "Straight-Through Processing Complete · Simulated" : "Illustrative household certificate"}</span>
           <h2 id="demo-modal-title" className="mt-4 max-w-md text-2xl font-extrabold tracking-tight">{title}</h2>
-          <p className="mt-2 max-w-md text-xs leading-5 text-quote-muted">{isIssuancePreview ? "This preview does not contact an insurer, verify identity, send an e-sign request, or issue a policy." : "A clear snapshot of the model inputs and the household protection concept they produce."}</p>
+          <p className="mt-2 max-w-md text-xs leading-5 text-quote-muted">{isIssuancePreview ? "Illustrative journey only: no insurer was contacted, identity verified, e-sign request sent, or policy issued." : "A clear snapshot of the model inputs and the household protection concept they produce."}</p>
         </div>
 
         <div className="space-y-5 p-5 sm:p-7">
           {isIssuancePreview ? (
             <>
               <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-secondary/50 p-4">
-                <div><p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Simulated preview reference</p><p className="mono-number mt-1 text-sm font-bold">#SIM-GK-2026-8841</p></div>
+                <div><p className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Illustrative policy ID · not issued</p><p className="mono-number mt-1 text-sm font-bold">#SL-GK-2026-8841</p></div>
                 <div className="flex size-9 items-center justify-center rounded-full bg-emerald-wash text-emerald"><FileCheck2 size={17} /></div>
               </div>
+              <div className="rounded-xl border border-border bg-background p-4">
+                <p className="text-xs font-extrabold">Simulated e-sign journey</p>
+                <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">Issued via DigiLocker Aadhaar e-Sign in 8 mins 14 secs <span className="font-bold text-amber">(illustrative scenario only)</span></p>
+              </div>
               <div>
-                <p className="mb-3 text-xs font-extrabold">Illustrative household cover snapshot</p>
+                <p className="mb-3 text-xs font-extrabold">Before-and-after household protection · modelled</p>
                 <div className="flex items-center gap-3 rounded-xl bg-secondary/60 p-4">
-                  <div className="min-w-0 flex-1"><p className="text-[9px] font-semibold text-muted-foreground">Spouse cover model</p><p className="mono-number mt-1 text-sm font-bold">{formatINR(metrics.spouseCover)}</p></div>
+                  <div className="min-w-0 flex-1"><p className="text-[9px] font-semibold text-muted-foreground">Spouse Cover</p><p className="mono-number mt-1 text-sm font-bold">{formatINR(metrics.spouseCover)}</p></div>
                   <ArrowUpRight size={17} className="shrink-0 text-brand-blue" />
-                  <div className="min-w-0 flex-1 text-right"><p className="text-[9px] font-semibold text-muted-foreground">Combined modelled cover</p><p className="mono-number mt-1 text-sm font-bold text-brand-blue">{formatINR(metrics.spouseCover + metrics.approvedCover)}</p></div>
+                  <div className="min-w-0 flex-1 text-right"><p className="text-[9px] font-semibold text-muted-foreground">Spouse Cover + Approved Shield</p><p className="mono-number mt-1 text-sm font-bold text-brand-blue">{formatINR(metrics.spouseCover + metrics.approvedCover)}</p></div>
                 </div>
               </div>
-              <div className="rounded-xl border border-amber/20 bg-amber-wash p-3.5 text-[10px] leading-relaxed text-amber"><Info size={13} className="mr-1.5 inline align-[-2px]" />No policy has been issued. The ID, e-sign journey, and processing time are not real.</div>
+              <div className="rounded-xl border border-amber/20 bg-amber-wash p-3.5 text-[10px] leading-relaxed text-amber"><Info size={13} className="mr-1.5 inline align-[-2px]" />Demo simulation only: no policy has been issued. The ID, DigiLocker journey, and processing time are illustrative, not real.</div>
             </>
           ) : (
             <>
